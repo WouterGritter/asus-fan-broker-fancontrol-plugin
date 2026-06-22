@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    FanControl discovers plugins by reflecting over managed types that implement
+    its IPlugin interface, so the plugin DLL must be a CLR assembly. Targeting
+    netstandard2.0 produces a single DLL that loads in both the .NET Framework 4.8
+    and the .NET 8 builds of FanControl, and it uses only built-in BCL
+    (System.IO.Pipes) so there are no extra DLLs to ship.
+
+    Build:  dotnet build -c Release
+    Output: bin/Release/FanControl.AsusFanBroker.dll  ->  copy into FanControl/Plugins/
+  -->
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>FanControl.AsusFanBroker</AssemblyName>
+    <RootNamespace>FanControl.AsusFanBroker</RootNamespace>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Version>1.0.0</Version>
+    <Company>nl.gritter</Company>
+    <Product>ASUS Fan Broker FanControl plugin</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      Compile-time reference only. FanControl ships its own FanControl.Plugins.dll
+      and loads that at runtime, so we must NOT copy our vendored copy alongside
+      the plugin (Private=false). The vendored copy in lib/ exists purely so the
+      project compiles without a FanControl install present.
+    -->
+    <Reference Include="FanControl.Plugins">
+      <HintPath>lib\FanControl.Plugins.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>
